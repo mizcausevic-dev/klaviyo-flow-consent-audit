@@ -155,6 +155,7 @@ function layout(title: string, active: string, body: string) {
       }
       a{color:inherit}
       code{font-family:var(--mono); font-size:12px; color:var(--bert2); background:rgba(25,199,255,.08); padding:1px 6px; border-radius:5px; border:1px solid rgba(25,199,255,.18);}
+      @media (max-width:760px){.ttbl{display:block;overflow-x:auto}}
     </style>
   </head>
   <body>
@@ -170,7 +171,6 @@ function layout(title: string, active: string, body: string) {
       <div class="herorow">
         <section class="hero">
           <div class="chiprow">
-            <span class="meta-chip">Wave 20 · Workforce, Internal Comms, And Growth Ops</span>
             <span class="meta-chip">Klaviyo growth-ops proof</span>
             <span class="meta-chip">Synthetic flow + packet exports</span>
           </div>
@@ -182,7 +182,7 @@ function layout(title: string, active: string, body: string) {
         </section>
         <aside class="side">
           <div class="bluf">
-            <div class="lbl">Commercial Front Door</div>
+            <div class="lbl">Overview</div>
             <p><strong>Growth Ops evidence for lifecycle marketing, RevOps, deliverability, and analytics teams.</strong><br />Audit-safe visibility into missing consent proof, stale suppression evidence, attribution drift, and send posture without exposing live customer records.</p>
           </div>
           <div class="corr">
@@ -191,13 +191,14 @@ function layout(title: string, active: string, body: string) {
           </div>
           <div class="corr">
             <div class="lbl">Why it matters</div>
-            <p>Recruiters looking for <strong>Klaviyo / Growth Ops / lifecycle marketing / consent governance / deliverability operations</strong> should see real operator work: consent evidence, suppression posture, attribution proof, and owner-safe escalation.</p>
+            <p><strong>Consent evidence, suppression posture, attribution proof and owner-safe escalation</strong> for lifecycle and deliverability operations.</p>
           </div>
         </aside>
       </div>
       ${body}
       <div class="footer">
         <div>klaviyo-flow-consent-audit · synthetic sample data only</div>
+        <div><a href="https://github.com/mizcausevic-dev/klaviyo-flow-consent-audit">Source on GitHub</a> · <a href="https://kineticgain.com/contact/">Contact Kinetic Gain</a></div>
         <div>routes: / · /flow-lane · /consent-gaps · /delivery-posture · /verification · /docs</div>
       </div>
     </div>
@@ -234,7 +235,6 @@ export function renderOverview() {
         <div class="stack">
           <div class="src"><div class="src-name">containment first</div><div class="src-tit">Route the packet before deliverability hardens</div><p>${metrics.recommendation}</p></div>
           <div class="src"><div class="src-name">operator evidence</div><div class="src-tit">Turn flow exports into review proof</div><p>Every lane stays tied to owner, flow, packet readiness, and the next concrete operator move.</p></div>
-          <div class="src"><div class="src-name">recruiter signal</div><div class="src-tit">Show real Growth Ops governance depth</div><p>This is real consent evidence and send-readiness routing, not generic lifecycle-marketing copy.</p></div>
         </div>
       </section>`
   );
@@ -242,11 +242,11 @@ export function renderOverview() {
 
 export function renderFlowLane() {
   return layout(
-    "Klaviyo Flow Consent Audit — Flow Lane",
+    "Klaviyo Flow Consent Audit: Flow Lane",
     "/flow-lane",
     `<section class="section">
         <div class="sh"><h2>Flow Lane</h2><div class="note">owner · focus · next action</div></div>
-        <table class="ttbl">
+        <table class="ttbl" tabindex="0">
           <thead>
             <tr>
               <th>Lane</th>
@@ -274,11 +274,11 @@ export function renderFlowLane() {
 
 export function renderConsentGaps() {
   return layout(
-    "Klaviyo Flow Consent Audit — Consent Gaps",
+    "Klaviyo Flow Consent Audit: Consent Gaps",
     "/consent-gaps",
     `<section class="section">
         <div class="sh"><h2>Consent Gaps</h2><div class="note">severity · owner · packet</div></div>
-        <table class="ttbl">
+        <table class="ttbl" tabindex="0">
           <thead>
             <tr>
               <th>Gap</th>
@@ -304,7 +304,7 @@ export function renderConsentGaps() {
 
 export function renderDeliveryPosture() {
   return layout(
-    "Klaviyo Flow Consent Audit — Delivery Posture",
+    "Klaviyo Flow Consent Audit: Delivery Posture",
     "/delivery-posture",
     `<section class="section">
         <div class="sh"><h2>Delivery Posture</h2><div class="note">packet readiness · blocker · send window</div></div>
@@ -330,7 +330,7 @@ export function renderDeliveryPosture() {
 
 export function renderValidation() {
   return layout(
-    "Klaviyo Flow Consent Audit — Verification",
+    "Klaviyo Flow Consent Audit: Verification",
     "/verification",
     `<section class="section">
         <div class="sh"><h2>Verification</h2><div class="note">operator-safe claims only</div></div>
@@ -343,7 +343,7 @@ export function renderValidation() {
 
 export function renderDocs() {
   return layout(
-    "Klaviyo Flow Consent Audit — Docs",
+    "Klaviyo Flow Consent Audit: Docs",
     "/docs",
     `<section class="section">
         <div class="sh"><h2>Docs</h2><div class="note">routes · cli · api</div></div>
