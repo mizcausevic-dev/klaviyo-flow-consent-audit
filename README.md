@@ -78,7 +78,7 @@ CLI example:
 
 ```powershell
 npm run build
-node dist/cli.js fixtures/klaviyo-flow-consent-clean.json --format summary
+node dist/cli.js fixtures/klaviyo-flow-consent.json --format summary
 ```
 
 ## Release discipline

@@ -54,7 +54,7 @@ export function analyze(
         subjectName: `${program.flow} ${program.id}`,
         owner: program.owner,
         scope: program.platform,
-        message: `${program.flow} still has open evidence debt against the ${program.packet} packet.`
+        message: `${program.flow} still has open evidence debt against the ${program.packet}.`
       });
     }
 
@@ -168,7 +168,7 @@ export function analyze(
         owner: packet.owner,
         scope: packet.scope,
         principal: packet.principal,
-        message: `${packet.kind} evidence has been open longer than the Growth Ops review SLA.`
+        message: `${packet.kind.replace(/Evidence$/, "")} evidence has been open longer than the Growth Ops review SLA.`
       });
     }
   }
