@@ -15,6 +15,7 @@ import {
   renderDeliveryPosture,
   renderDocs,
   renderFlowLane,
+  renderNotFound,
   renderOverview,
   renderValidation
 } from "../src/services/render.js";
@@ -36,6 +37,8 @@ await writePage("/consent-gaps", renderConsentGaps());
 await writePage("/delivery-posture", renderDeliveryPosture());
 await writePage("/verification", renderValidation());
 await writePage("/docs", renderDocs());
+
+await writeFile("site/404.html", renderNotFound(), "utf8");
 
 await writeJson("summary", summary());
 await writeJson("flow-lane", flowLane());

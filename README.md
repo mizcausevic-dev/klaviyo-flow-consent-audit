@@ -77,7 +77,8 @@ Useful routes:
 CLI example:
 
 ```powershell
-npx klaviyo-flow-audit fixtures/klaviyo-flow-consent-clean.json --format summary
+npm run build
+node dist/cli.js fixtures/klaviyo-flow-consent-clean.json --format summary
 ```
 
 ## Release discipline

@@ -25,6 +25,7 @@ function layout(title: string, active: string, body: string) {
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>${title}</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23070a0f'/%3E%3Ctext x='16' y='22' font-family='sans-serif' font-size='15' font-weight='700' text-anchor='middle' fill='%23e9f3ff'%3EKG%3C/text%3E%3C/svg%3E" />
     <style>
       :root{
         --bg:#070a0f; --panel:#0b1220; --panel2:#0a1426;
@@ -168,6 +169,7 @@ function layout(title: string, active: string, body: string) {
           <div>growth ops · consent governance · martech routing</div>
         </div>
       </div>
+      <main>
       <div class="herorow">
         <section class="hero">
           <div class="chiprow">
@@ -196,6 +198,7 @@ function layout(title: string, active: string, body: string) {
         </aside>
       </div>
       ${body}
+      </main>
       <div class="footer">
         <div>klaviyo-flow-consent-audit · synthetic sample data only</div>
         <div><a href="https://github.com/mizcausevic-dev/klaviyo-flow-consent-audit">Source on GitHub</a> · <a href="https://kineticgain.com/contact/">Contact Kinetic Gain</a></div>
@@ -349,8 +352,8 @@ export function renderDocs() {
         <div class="sh"><h2>Docs</h2><div class="note">routes · cli · api</div></div>
         <div class="stack">
           <div class="src"><div class="src-name">routes</div><div class="src-tit">Public control surface</div><p><code>/</code>, <code>/flow-lane</code>, <code>/consent-gaps</code>, <code>/delivery-posture</code>, <code>/verification</code>, <code>/docs</code></p></div>
-          <div class="src"><div class="src-name">api</div><div class="src-tit">Structured payloads</div><p><code>/api/dashboard/summary</code>, <code>/api/flow-lane</code>, <code>/api/consent-gaps</code>, <code>/api/delivery-posture</code>, <code>/api/verification</code>, <code>/api/sample</code></p></div>
-          <div class="src"><div class="src-name">cli</div><div class="src-tit">Offline flow analysis</div><p><code>npx klaviyo-flow-audit fixtures/klaviyo-flow-consent-clean.json --format summary</code> renders the same delivery posture the dashboard exposes.</p></div>
+          <div class="src"><div class="src-name">api</div><div class="src-tit">Static JSON</div><p><a href="/api/summary.json"><code>/api/summary.json</code></a>, <a href="/api/flow-lane.json"><code>/api/flow-lane.json</code></a>, <a href="/api/consent-gaps.json"><code>/api/consent-gaps.json</code></a>, <a href="/api/delivery-posture.json"><code>/api/delivery-posture.json</code></a>, <a href="/api/verification.json"><code>/api/verification.json</code></a>, <a href="/api/sample.json"><code>/api/sample.json</code></a>. The local server serves the same paths without the .json suffix.</p></div>
+          <div class="src"><div class="src-name">cli</div><div class="src-tit">Offline flow analysis</div><p><code>git clone https://github.com/mizcausevic-dev/klaviyo-flow-consent-audit.git</code>, <code>cd klaviyo-flow-consent-audit</code>, <code>npm ci</code>, <code>npm run build</code>, then <code>node dist/cli.js fixtures/klaviyo-flow-consent-clean.json --format summary</code> prints the same posture the dashboard exposes.</p></div>
         </div>
       </section>`
   );
@@ -358,4 +361,15 @@ export function renderDocs() {
 
 export function renderSample() {
   return JSON.stringify(payload(), null, 2);
+}
+
+export function renderNotFound() {
+  return layout(
+    "Page not found",
+    "404",
+    `<section class="section">
+        <div class="sh"><h2>Page not found</h2></div>
+        <p>This address does not exist on this site. <a href="/">Back to the overview</a></p>
+      </section>`
+  );
 }

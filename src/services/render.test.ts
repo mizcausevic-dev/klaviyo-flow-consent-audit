@@ -10,7 +10,7 @@ describe("render surfaces", () => {
 
   test("docs route exposes the CLI and API shape", () => {
     const html = renderDocs();
-    expect(html).toContain("klaviyo-flow-audit");
+    expect(html).toContain("node dist/cli.js");
     expect(html).toContain("/api/consent-gaps");
   });
 });
