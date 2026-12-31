@@ -46,7 +46,7 @@ function htmlFiles(root) {
 let count = 0;
 for (const file of htmlFiles("site")) {
   let html = readFileSync(file, "utf8");
-  if (html.includes('property="og:title"')) {
+  if (path.basename(file) === "404.html" || html.includes('property="og:title"')) {
     continue;
   }
 
